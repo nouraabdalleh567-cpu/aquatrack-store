@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaTrack — قارورة المياه الذكية</title>
+  <style>
+    :root {
+      --bg: #0b111a;
+      --card: #121b28;
+      --card-2: #182436;
+      --text: #eef4fb;
+      --muted: #98abc2;
+      --accent: #22b8cf;
+      --accent-2: #15aabf;
+      --success: #20c997;
+      --danger: #ff6b6b;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(18, 27, 40, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06131a;
+    }
+
+    .btn-primary:hover { background: var(--accent-2); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { background: var(--card-2); }
+
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(34, 184, 207, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); margin-bottom: 18px; }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .bottle-sim {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .screen-mock {
+      width: 150px;
+      margin: 14px auto;
+      padding: 16px 10px;
+      border-radius: 16px;
+      background: #070c12;
+      border: 2px solid #2b435e;
+    }
+
+    .ml-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #4dabf7;
+    }
+
+    .goal-val {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feat h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feat p { font-size: 0.9rem; color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel h2 { font-size: 1.25rem; margin-bottom: 14px; }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--card-2);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .msg-success {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(32, 201, 151, 0.14);
+      color: var(--success);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .order-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .closed-box {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>AquaTrack</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="toggleAdmin()">لوحة صاحب الموقع</button>
+        <button id="toggleStoreBtn" class="btn-danger" onclick="toggleStoreStatus()">إغلاق المتجر</button>
+      </div>
+    </header>
+
+    <div id="closedBox" class="closed-box">
+      <h2>المتجر مغلق حالياً</h2>
+      <p class="subtitle" style="margin-top:8px;">يمكنك إعادة فتح المتجر في أي وقت من لوحة التحكم.</p>
+      <button class="btn-primary" onclick="toggleStoreStatus()">إعادة فتح المتجر</button>
+    </div>
+
+    <main id="storeContent">
+      <section class="hero">
+        <div>
+          <span class="badge">قارورة مياه ذكية</span>
+          <h1>AquaTrack Smart Water Bottle</h1>
+          <p class="subtitle">اشرب بذكاء وعش بصحة أفضل — تذكير بالترطيب وتتبع يومي لكمية الماء مع حفظ حرارة أو برودة المشروبات.</p>
+          <div class="price-box">
+            <span class="price" id="displayPrice">3500 د.ج</span>
+            <span class="goal-val">+ توصيل <span id="displayDelivery">500</span> د.ج</span>
+          </div>
+          <a href="#orderSection"><button class="btn-primary">اطلب الآن</button></a>
+        </div>
+
+        <div class="bottle-sim">
+          <div class="goal-val">محاكاة شاشة القارورة</div>
+          <div class="screen-mock">
+            <div class="ml-val" id="mlDisplay">750 ml</div>
+            <div class="goal-val">Goal 2000 ml</div>
+          </div>
+          <button class="btn-outline" onclick="addWater()">💧 أضف +250 ml</button>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feat">
+          <h3>تذكير بالترطيب</h3>
+          <p>تنبيهات ذكية لمساعدتك على شرب الماء بانتظام طوال اليوم.</p>
+        </div>
+        <div class="feat">
+          <h3>تتبع الاستهلاك</h3>
+          <p>متابعة كمية الماء التي شربتها مقارنة بهدفك اليومي.</p>
+        </div>
+        <div class="feat">
+          <h3>حفظ الحرارة والبرودة</h3>
+          <p>تحافظ على المشروبات ساخنة أو باردة لفترة طويلة.</p>
+        </div>
+        <div class="feat">
+          <h3>تصميم أنيق ومتين</h3>
+          <p>خامة متينة مناسبة للعمل، الرياضة، والتنقل اليومي.</p>
+        </div>
+      </section>
+
+      <section class="grid-2" id="orderSection">
+        <div class="panel">
+          <h2>نموذج طلب المنتج</h2>
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="field">
+              <label for="customerName">الاسم الكامل</label>
+              <input id="customerName" type="text" required placeholder="مثال: أمين بن علي" />
+            </div>
+            <div class="field">
+              <label for="customerPhone">رقم الهاتف</label>
+              <input id="customerPhone" type="tel" required placeholder="0550 00 00 00" />
+            </div>
+            <div class="field">
+              <label for="customerCity">المدينة / الولاية</label>
+              <input id="customerCity" type="text" required placeholder="مثال: قسنطينة" />
+            </div>
+            <div class="field">
+              <label for="qty">الكمية</label>
+              <input id="qty" type="number" min="1" value="1" required oninput="updateTotal()" />
+            </div>
+
+            <div class="total-line">
+              <span>المجموع مع التوصيل:</span>
+              <span id="totalPrice">4000 د.ج</span>
+            </div>
+
+            <button class="btn-primary" style="width:100%;" type="submit">تأكيد الطلب</button>
+            <div id="successMsg" class="msg-success">تم تسجيل طلبك بنجاح! سنتصل بك لتأكيد التوصيل.</div>
+          </form>
+        </div>
+
+        <div class="panel" id="adminPanel" style="display:none;">
+          <h2>لوحة صاحب الموقع</h2>
+          <div class="field">
+            <label for="editPriceInput">تعديل سعر القارورة (د.ج)</label>
+            <input id="editPriceInput" type="number" min="1" value="3500" oninput="saveSettings()" />
+          </div>
+          <div class="field">
+            <label for="editDeliveryInput">تعديل سعر التوصيل (د.ج)</label>
+            <input id="editDeliveryInput" type="number" min="0" value="500" oninput="saveSettings()" />
+          </div>
+
+          <h3 style="margin: 16px 0 10px; font-size: 1rem;">الطلبات الواردة (<span id="ordersCount">0</span>)</h3>
+          <div id="ordersList">
+            <p class="goal-val">لا توجد طلبات بعد. جرّب إرسال طلب من النموذج.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentMl = 750;
+    let unitPrice = 3500;
+    let deliveryFee = 500;
+    let isClosed = false;
+    const orders = [];
+
+    function addWater() {
+      currentMl = currentMl >= 2000 ? 250 : currentMl + 250;
+      document.getElementById("mlDisplay").textContent = currentMl + " ml";
+    }
+
+    function updateTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById("qty").value || "1", 10));
+      const total = qty * unitPrice + deliveryFee;
+      document.getElementById("totalPrice").textContent = total + " د.ج";
+    }
+
+    function saveSettings() {
+      unitPrice = Math.max(1, parseInt(document.getElementById("editPriceInput").value || "3500", 10));
+      deliveryFee = Math.max(0, parseInt(document.getElementById("editDeliveryInput").value || "0", 10));
+      document.getElementById("displayPrice").textContent = unitPrice + " د.ج";
+      document.getElementById("displayDelivery").textContent = deliveryFee;
+      updateTotal();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const city = document.getElementById("customerCity").value.trim();
+      const qty = Math.max(1, parseInt(document.getElementById("qty").value || "1", 10));
+      const total = qty * unitPrice + deliveryFee;
+
+      orders.unshift({ name, phone, city, qty, total });
+      renderOrders();
+
+      document.getElementById("successMsg").style.display = "block";
+      document.getElementById("orderForm").reset();
+      document.getElementById("qty").value = 1;
+      updateTotal();
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      document.getElementById("ordersCount").textContent = orders.length;
+      if (!orders.length) return;
+
+      list.innerHTML = orders.map((o, i) => `
+        <div class="order-item">
+          <div class="order-top">
+            <span>#${orders.length - i} — ${o.name}</span>
+            <span>${o.total} د.ج</span>
+          </div>
+          <div class="goal-val">الهاتف: ${o.phone} | المدينة: ${o.city} | الكمية: ${o.qty}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleAdmin() {
+      const panel = document.getElementById("adminPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function toggleStoreStatus() {
+      isClosed = !isClosed;
+      document.getElementById("storeContent").style.display = isClosed ? "none" : "block";
+      document.getElementById("closedBox").style.display = isClosed ? "block" : "none";
+      document.getElementById("toggleStoreBtn").textContent = isClosed ? "فتح المتجر" : "إغلاق المتجر";
+    }
+
+    updateTotal();
+  </script>
+</body>
+</html>
