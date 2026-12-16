@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaTrack — قارورة المياه الذكية</title>
+  <title>PulseBand Pro — السوار الرياضي الذكي</title>
   <style>
     :root {
-      --bg: #0b111a;
-      --card: #121b28;
-      --card-2: #182436;
-      --text: #eef4fb;
-      --muted: #98abc2;
-      --accent: #22b8cf;
-      --accent-2: #15aabf;
-      --success: #20c997;
-      --danger: #ff6b6b;
+      --bg: #0c0f17;
+      --card: #141926;
+      --card-2: #1c2336;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --success: #34d399;
+      --danger: #f87171;
       --border: rgba(255, 255, 255, 0.09);
     }
 
@@ -27,7 +27,7 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #17253b 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
@@ -47,7 +47,7 @@
       align-items: center;
       gap: 12px;
       padding: 14px 16px;
-      background: rgba(18, 27, 40, 0.85);
+      background: rgba(20, 25, 38, 0.88);
       border: 1px solid var(--border);
       border-radius: 14px;
       margin-bottom: 20px;
@@ -89,10 +89,10 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #06131a;
+      color: #07131d;
     }
 
-    .btn-primary:hover { background: var(--accent-2); }
+    .btn-primary:hover { background: var(--accent-2); color: #fff; }
 
     .btn-outline {
       background: transparent;
@@ -103,9 +103,9 @@
     .btn-outline:hover { background: var(--card-2); }
 
     .btn-danger {
-      background: rgba(255, 107, 107, 0.15);
+      background: rgba(248, 113, 113, 0.15);
       color: var(--danger);
-      border: 1px solid rgba(255, 107, 107, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
     .hero {
@@ -122,7 +122,7 @@
 
     .badge {
       display: inline-block;
-      background: rgba(34, 184, 207, 0.15);
+      background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
       padding: 4px 12px;
       border-radius: 999px;
@@ -157,7 +157,7 @@
       color: var(--accent);
     }
 
-    .bottle-sim {
+    .band-sim {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -168,21 +168,21 @@
 
     .screen-mock {
       width: 100%;
-      max-width: 165px;
+      max-width: 175px;
       margin: 12px auto;
       padding: 14px 10px;
-      border-radius: 14px;
-      background: #070c12;
-      border: 2px solid #2b435e;
+      border-radius: 16px;
+      background: #080b11;
+      border: 2px solid #2b3a52;
     }
 
-    .ml-val {
+    .bpm-val {
       font-size: 1.5rem;
       font-weight: 800;
-      color: #4dabf7;
+      color: var(--success);
     }
 
-    .goal-val {
+    .mode-val {
       font-size: 0.85rem;
       color: var(--muted);
     }
@@ -256,7 +256,7 @@
       margin-top: 12px;
       padding: 12px;
       border-radius: 10px;
-      background: rgba(32, 201, 151, 0.14);
+      background: rgba(52, 211, 153, 0.14);
       color: var(--success);
       font-size: 0.9rem;
       display: none;
@@ -288,7 +288,6 @@
       display: none;
     }
 
-    /* تحسينات مخصصة لشاشات الهواتف */
     @media (max-width: 768px) {
       .container { padding: 12px; }
 
@@ -332,7 +331,7 @@
     <header>
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>AquaTrack</span>
+        <span>PulseBand Pro</span>
       </div>
       <div class="nav-actions">
         <button class="btn-outline" onclick="toggleAdmin()">لوحة صاحب الموقع</button>
@@ -342,67 +341,67 @@
 
     <div id="closedBox" class="closed-box">
       <h2>المتجر مغلق حالياً</h2>
-      <p class="subtitle" style="margin-top:8px;">يمكنك إعادة فتح المتجر في أي وقت من لوحة التحكم.</p>
+      <p class="subtitle" style="margin-top:8px;">يمكنك إعادة فتح المتجر في أي وقت.</p>
       <button class="btn-primary" onclick="toggleStoreStatus()">إعادة فتح المتجر</button>
     </div>
 
     <main id="storeContent">
       <section class="hero">
         <div>
-          <span class="badge">قارورة مياه ذكية</span>
-          <h1>AquaTrack Smart Water Bottle</h1>
-          <p class="subtitle">اشرب بذكاء وعش بصحة أفضل — تذكير بالترطيب وتتبع يومي لكمية الماء مع حفظ حرارة أو برودة المشروبات.</p>
+          <span class="badge">سوار رياضي ذكي</span>
+          <h1>PulseBand Pro Fitness Tracker</h1>
+          <p class="subtitle">راقب نبض القلب، جودة النوم، والخطوات اليومية ببطارية تدوم حتى 10 أيام ومقاومة للماء.</p>
           <div class="price-box">
-            <span class="price" id="displayPrice">3500 د.ج</span>
-            <span class="goal-val">+ توصيل <span id="displayDelivery">500</span> د.ج</span>
+            <span class="price" id="displayPrice">4800 د.ج</span>
+            <span class="mode-val">+ توصيل <span id="displayDelivery">600</span> د.ج</span>
           </div>
-          <a href="#orderSection" style="text-decoration:none;"><button class="btn-primary">اطلب الآن</button></a>
+          <a href="#orderSection" style="text-decoration:none;"><button class="btn-primary">اطلب السوار الآن</button></a>
         </div>
 
-        <div class="bottle-sim">
-          <div class="goal-val">محاكاة شاشة القارورة</div>
+        <div class="band-sim">
+          <div class="mode-val">محاكاة شاشة السوار</div>
           <div class="screen-mock">
-            <div class="ml-val" id="mlDisplay">750 ml</div>
-            <div class="goal-val">Goal 2000 ml</div>
+            <div class="bpm-val" id="bpmDisplay">72 BPM</div>
+            <div class="mode-val" id="modeDisplay">وضع الراحة</div>
           </div>
-          <button class="btn-outline" style="width:100%; max-width:180px;" onclick="addWater()">💧 أضف +250 ml</button>
+          <button class="btn-outline" style="width:100%; max-width:190px;" onclick="cycleWorkout()">🏃 تبديل وضع النشاط</button>
         </div>
       </section>
 
       <section class="features">
         <div class="feat">
-          <h3>تذكير بالترطيب</h3>
-          <p>تنبيهات ذكية لمساعدتك على شرب الماء بانتظام طوال اليوم.</p>
+          <h3>قياس النبض المستمر</h3>
+          <p>متابعة دقيقة لمعدل ضربات القلب أثناء الراحة والتمارين الرياضية.</p>
         </div>
         <div class="feat">
-          <h3>تتبع الاستهلاك</h3>
-          <p>متابعة كمية الماء التي شربتها مقارنة بهدفك اليومي.</p>
+          <h3>تحليل النوم</h3>
+          <p>فهم مراحل النوم العميق والخفيف لتحسين نشاطك الصباحي.</p>
         </div>
         <div class="feat">
-          <h3>حفظ الحرارة والبرودة</h3>
-          <p>تحافظ على المشروبات ساخنة أو باردة لفترة طويلة.</p>
+          <h3>بطارية حتى 10 أيام</h3>
+          <p>شحن سريع واستخدام طويل دون الحاجة للشحن اليومي.</p>
         </div>
         <div class="feat">
-          <h3>تصميم أنيق ومتين</h3>
-          <p>خامة متينة مناسبة للعمل، الرياضة، والتنقل اليومي.</p>
+          <h3>مقاوم للماء (5ATM)</h3>
+          <p>مناسب لغسل اليدين، المطر، والتمارين اليومية.</p>
         </div>
       </section>
 
       <section class="grid-2" id="orderSection">
         <div class="panel">
-          <h2>نموذج طلب المنتج</h2>
+          <h2>نموذج طلب السوار</h2>
           <form id="orderForm" onsubmit="submitOrder(event)">
             <div class="field">
               <label for="customerName">الاسم الكامل</label>
-              <input id="customerName" type="text" required placeholder="مثال: أمين بن علي" />
+              <input id="customerName" type="text" required placeholder="مثال: سارة منصور" />
             </div>
             <div class="field">
               <label for="customerPhone">رقم الهاتف</label>
-              <input id="customerPhone" type="tel" required placeholder="0550 00 00 00" />
+              <input id="customerPhone" type="tel" required placeholder="0660 00 00 00" />
             </div>
             <div class="field">
               <label for="customerCity">المدينة / الولاية</label>
-              <input id="customerCity" type="text" required placeholder="مثال: قسنطينة" />
+              <input id="customerCity" type="text" required placeholder="مثال: وهران" />
             </div>
             <div class="field">
               <label for="qty">الكمية</label>
@@ -411,28 +410,28 @@
 
             <div class="total-line">
               <span>المجموع مع التوصيل:</span>
-              <span id="totalPrice">4000 د.ج</span>
+              <span id="totalPrice">5400 د.ج</span>
             </div>
 
             <button class="btn-primary" style="width:100%;" type="submit">تأكيد الطلب</button>
-            <div id="successMsg" class="msg-success">تم تسجيل طلبك بنجاح! سنتصل بك لتأكيد التوصيل.</div>
+            <div id="successMsg" class="msg-success">تم تسجيل طلبك بنجاح! سنتصل بك لتأكيد الطلب.</div>
           </form>
         </div>
 
         <div class="panel" id="adminPanel" style="display:none;">
           <h2>لوحة صاحب الموقع</h2>
           <div class="field">
-            <label for="editPriceInput">تعديل سعر القارورة (د.ج)</label>
-            <input id="editPriceInput" type="number" min="1" value="3500" oninput="saveSettings()" />
+            <label for="editPriceInput">تعديل سعر السوار (د.ج)</label>
+            <input id="editPriceInput" type="number" min="1" value="4800" oninput="saveSettings()" />
           </div>
           <div class="field">
             <label for="editDeliveryInput">تعديل سعر التوصيل (د.ج)</label>
-            <input id="editDeliveryInput" type="number" min="0" value="500" oninput="saveSettings()" />
+            <input id="editDeliveryInput" type="number" min="0" value="600" oninput="saveSettings()" />
           </div>
 
           <h3 style="margin: 16px 0 10px; font-size: 1rem;">الطلبات الواردة (<span id="ordersCount">0</span>)</h3>
           <div id="ordersList">
-            <p class="goal-val">لا توجد طلبات بعد. جرّب إرسال طلب من النموذج.</p>
+            <p class="mode-val">لا توجد طلبات بعد. جرّب إرسال طلب من النموذج.</p>
           </div>
         </div>
       </section>
@@ -440,15 +439,21 @@
   </div>
 
   <script>
-    let currentMl = 750;
-    let unitPrice = 3500;
-    let deliveryFee = 500;
+    const modes = [
+      { bpm: "72 BPM", label: "وضع الراحة" },
+      { bpm: "118 BPM", label: "مشي سريع" },
+      { bpm: "152 BPM", label: "جري رياضي" }
+    ];
+    let modeIndex = 0;
+    let unitPrice = 4800;
+    let deliveryFee = 600;
     let isClosed = false;
     const orders = [];
 
-    function addWater() {
-      currentMl = currentMl >= 2000 ? 250 : currentMl + 250;
-      document.getElementById("mlDisplay").textContent = currentMl + " ml";
+    function cycleWorkout() {
+      modeIndex = (modeIndex + 1) % modes.length;
+      document.getElementById("bpmDisplay").textContent = modes[modeIndex].bpm;
+      document.getElementById("modeDisplay").textContent = modes[modeIndex].label;
     }
 
     function updateTotal() {
@@ -458,7 +463,7 @@
     }
 
     function saveSettings() {
-      unitPrice = Math.max(1, parseInt(document.getElementById("editPriceInput").value || "3500", 10));
+      unitPrice = Math.max(1, parseInt(document.getElementById("editPriceInput").value || "4800", 10));
       deliveryFee = Math.max(0, parseInt(document.getElementById("editDeliveryInput").value || "0", 10));
       document.getElementById("displayPrice").textContent = unitPrice + " د.ج";
       document.getElementById("displayDelivery").textContent = deliveryFee;
@@ -493,7 +498,7 @@
             <span>#${orders.length - i} — ${o.name}</span>
             <span>${o.total} د.ج</span>
           </div>
-          <div class="goal-val">الهاتف: ${o.phone} | المدينة: ${o.city} | الكمية: ${o.qty}</div>
+          <div class="mode-val">الهاتف: ${o.phone} | المدينة: ${o.city} | الكمية: ${o.qty}</div>
         </div>
       `).join("");
     }
