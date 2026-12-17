@@ -6,15 +6,14 @@
   <title>PulseBand Pro — السوار الرياضي الذكي</title>
   <style>
     :root {
-      --bg: #0c0f17;
-      --card: #141926;
-      --card-2: #1c2336;
-      --text: #f1f5f9;
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #1b2438;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #0284c7;
       --success: #34d399;
-      --warning: #fbbf24;
       --danger: #f87171;
       --border: rgba(255, 255, 255, 0.09);
     }
@@ -29,7 +28,7 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #172540 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
@@ -47,7 +46,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 15, 23, 0.85);
+      background: rgba(11, 15, 25, 0.86);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -78,51 +77,59 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-outline {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .btn-primary {
       padding: 10px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101c;
+      color: #05101d;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
     }
 
     .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.4);
     }
 
-    /* القسم الرئيسي (Hero) */
+    /* زر اطلب الآن المتحرك عند الدخول */
+    @keyframes floatPulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+      }
+      50% {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 16px 34px rgba(56, 189, 248, 0.55);
+      }
+    }
+
+    .cta-animated {
+      animation: floatPulse 2.2s ease-in-out infinite;
+    }
+
+    .floating-order-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 60;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      animation: floatPulse 2.2s ease-in-out infinite;
+    }
+
+    /* القسم الرئيسي */
     .hero {
-      padding: 50px 0 36px;
+      padding: 48px 0 34px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 32px;
@@ -144,20 +151,18 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
       line-height: 1.25;
       margin-bottom: 14px;
       font-weight: 900;
     }
 
-    .hero h1 span {
-      color: var(--accent);
-    }
+    .hero h1 span { color: var(--accent); }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
       max-width: 540px;
     }
 
@@ -176,7 +181,7 @@
     }
 
     .price-old {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted);
       text-decoration: line-through;
     }
@@ -190,7 +195,7 @@
       font-weight: 700;
     }
 
-    /* مجسم السوار الذكي التفاعلي */
+    /* مجسم السوار التفاعلي */
     .watch-showcase {
       background: linear-gradient(160deg, var(--card-2), var(--card));
       border: 1px solid var(--border);
@@ -199,26 +204,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .band-strap {
       width: 96px;
-      height: 44px;
+      height: 42px;
       background: #1e293b;
       border-radius: 14px 14px 0 0;
       border: 1px solid var(--border);
       transition: background 0.3s ease;
     }
 
-    .band-strap.bottom {
-      border-radius: 0 0 14px 14px;
-    }
+    .band-strap.bottom { border-radius: 0 0 14px 14px; }
 
     .watch-body {
       width: 190px;
-      height: 230px;
+      height: 226px;
       background: #090d16;
       border: 3px solid #334155;
       border-radius: 38px;
@@ -226,7 +228,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.18), inset 0 0 18px rgba(56, 189, 248, 0.08);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.18);
     }
 
     .watch-top {
@@ -238,10 +240,8 @@
 
     .watch-time {
       text-align: center;
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--text);
     }
 
     .watch-stats {
@@ -255,12 +255,12 @@
       border-radius: 10px;
       padding: 6px 8px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .stat-pill strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--accent);
     }
 
@@ -290,7 +290,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin: 24px 0 44px;
+      margin: 22px 0 42px;
     }
 
     .feature-card {
@@ -301,7 +301,7 @@
     }
 
     .feature-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 6px;
       color: var(--accent);
     }
@@ -311,12 +311,12 @@
       color: var(--muted);
     }
 
-    /* قسم الطلب وسجل الطلبات */
+    /* نموذج الطلب وسجل الطلبات */
     .order-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
-      padding-bottom: 60px;
+      padding-bottom: 75px;
       align-items: start;
     }
 
@@ -327,20 +327,10 @@
       padding: 26px;
     }
 
-    .panel h2 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
+    .panel h2 { font-size: 1.32rem; margin-bottom: 6px; }
+    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
 
-    .panel .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 15px; }
 
     label {
       display: block;
@@ -362,8 +352,18 @@
       transition: border-color 0.2s;
     }
 
-    input:focus, select:focus {
-      border-color: var(--accent);
+    input:focus, select:focus { border-color: var(--accent); }
+
+    select {
+      max-height: 220px;
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: var(--danger);
+      font-weight: 600;
     }
 
     .row-2 {
@@ -398,17 +398,8 @@
       color: var(--success);
     }
 
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      font-size: 1rem;
-      border-radius: 12px;
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .submit-btn { width: 100%; padding: 14px; font-size: 1rem; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .alert-success {
       display: none;
@@ -421,35 +412,12 @@
       font-size: 0.92rem;
     }
 
-    /* لوحة متابعة الطلبات */
-    .orders-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .sheet-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--success);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
+    /* قائمة الطلبات المسجلة محلياً */
     .orders-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 410px;
+      max-height: 430px;
       overflow-y: auto;
     }
 
@@ -464,32 +432,12 @@
       gap: 12px;
     }
 
-    .order-info strong {
-      display: block;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
+    .order-info strong { display: block; font-size: 0.95rem; }
+    .order-info span { font-size: 0.82rem; color: var(--muted); }
 
-    .order-info span {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .order-badge {
-      text-align: left;
-    }
-
-    .order-badge .amount {
-      display: block;
-      font-weight: 800;
-      color: var(--accent);
-      font-size: 0.95rem;
-    }
-
-    .order-badge .synced {
-      font-size: 0.75rem;
-      color: var(--success);
-    }
+    .order-badge { text-align: left; }
+    .order-badge .amount { display: block; font-weight: 800; color: var(--accent); font-size: 0.94rem; }
+    .order-badge .status { font-size: 0.75rem; color: var(--success); }
 
     .empty-state {
       text-align: center;
@@ -509,13 +457,9 @@
       font-size: 0.85rem;
     }
 
-    @media (max-width: 820px) {
-      .hero, .features, .order-grid {
-        grid-template-columns: 1fr;
-      }
-      .watch-showcase {
-        order: -1;
-      }
+    @media (max-width: 840px) {
+      .hero, .features, .order-grid, .row-2 { grid-template-columns: 1fr; }
+      .watch-showcase { order: -1; }
     }
   </style>
 </head>
@@ -523,35 +467,34 @@
 
   <header>
     <div class="container nav">
-      <a href="#" class="brand">
+      <a href="#" class="brand" data-sound="click">
         <span class="brand-dot"></span>
         <span>PulseBand Pro</span>
       </a>
-      <div class="nav-actions">
-        <a href="#orders-panel" class="btn-outline">سجل الطلبات (<span id="orderCount">0</span>)</a>
-        <a href="#order-section" class="btn-primary">اطلب الآن</a>
-      </div>
+      <a href="#order-section" class="btn-primary cta-animated go-to-form" data-sound="pop">
+        اطلب الآن
+      </a>
     </div>
   </header>
 
   <main class="container">
-    <!-- قسم العرض الرئيسي -->
     <section class="hero">
       <div>
         <div class="badge">⚡ الإصدار الرياضي الجديد • الدفع عند الاستلام</div>
         <h1>راقب صحتك وأداءك الرياضي بدقة مع <span>PulseBand Pro</span></h1>
         <p>
-          سوار ذكي خفيف الوزن بشاشة AMOLED عالية السطوع، يقيس نبضات القلب والأكسجين في الدم وجودة النوم على مدار 24 ساعة مع بطارية تدوم حتى 14 يوماً.
+          سوار ذكي خفيف الوزن بشاشة واضحة، يقيس نبضات القلب والخطوات وجودة النوم على مدار اليوم مع بطارية تدوم طويلاً ومقاومة للماء IP68.
         </p>
         <div class="price-box">
           <span class="price-now">4,900 د.ج</span>
           <span class="price-old">6,800 د.ج</span>
-          <span class="delivery-tag">توصيل سريع لجميع الولايات</span>
+          <span class="delivery-tag">توصيل متوفر لجميع الولايات</span>
         </div>
-        <a href="#order-section" class="btn-primary">احجز سوارك الآن</a>
+        <a href="#order-section" class="btn-primary cta-animated go-to-form" data-sound="pop">
+          اطلب الآن
+        </a>
       </div>
 
-      <!-- معاينة تفاعلية للسوار -->
       <div class="watch-showcase">
         <div class="band-strap" id="strapTop"></div>
         <div class="watch-body">
@@ -559,7 +502,7 @@
             <span>🔋 94%</span>
             <span>IP68 💧</span>
           </div>
-          <div class="watch-time" id="liveClock">16:45</div>
+          <div class="watch-time" id="liveClock">10:18</div>
           <div class="watch-stats">
             <div class="stat-pill">
               <strong>76 BPM</strong>
@@ -582,46 +525,59 @@
       </div>
     </section>
 
-    <!-- المميزات -->
     <section class="features">
       <div class="feature-card">
-        <h3>❤️ قياس صحي متكامل</h3>
-        <p>متابعة مستمرة لنبضات القلب، نسبة الأكسجين SpO2، وتحليل مراحل النوم العميق.</p>
+        <h3>❤️ متابعة صحية يومية</h3>
+        <p>قراءة مستمرة لنبضات القلب والنشاط البدني وتحليل النوم بواجهة سهلة وسريعة.</p>
       </div>
       <div class="feature-card">
         <h3>💦 مقاومة للماء IP68</h3>
-        <p>مناسب للسباحة، الجري تحت المطر، والتمارين المكثفة دون أي قلق.</p>
+        <p>تصميم عملي يتحمل الرذاذ، العرق، والتمارين اليومية دون قلق.</p>
       </div>
       <div class="feature-card">
-        <h3>🔋 بطارية تدوم 14 يوماً</h3>
-        <p>شحن مغناطيسي سريع يمنحك أسبوعين كاملين من الاستخدام المتواصل.</p>
+        <h3>🔋 بطارية عملية</h3>
+        <p>شحن سريع واستهلاك منخفض للطاقة لترافقك طوال الأسبوع.</p>
       </div>
     </section>
 
-    <!-- نموذج الطلب + لوحة الطلبات -->
     <section id="order-section" class="order-grid">
-      <!-- النموذج -->
+      <!-- نموذج الطلب -->
       <div class="panel">
-        <h2>أكمل طلبك الآن</h2>
-        <p class="sub">املأ معلوماتك وسنتصل بك لتأكيد الإرسال. الدفع عند الاستلام.</p>
+        <h2>أدخل معلوماتك لإتمام الطلب</h2>
+        <p class="sub">املأ اسمك، رقم هاتفك، وولايتك ومدينتك بدقة ليصلك طلبك.</p>
 
-        <form id="orderForm">
+        <form id="orderForm" novalidate>
           <div class="form-group">
             <label for="customerName">الاسم الكامل</label>
-            <input type="text" id="customerName" placeholder="مثال: أحمد بن علي" required />
+            <input type="text" id="customerName" placeholder="مثال: كريم بوعلام" autocomplete="name" required />
+            <div id="nameError" class="field-error">⚠️ يرجى كتابة اسم صحيح بالحروف فقط ولا تتركه أرقاماً أو رموزاً.</div>
           </div>
 
           <div class="form-group">
-            <label for="customerPhone">رقم الهاتف</label>
-            <input type="tel" id="customerPhone" placeholder="مثال: 0550123456" required />
+            <label for="customerPhone">رقم الهاتف (أقصى حد 10 أرقام)</label>
+            <input type="tel" id="customerPhone" inputmode="numeric" maxlength="10" placeholder="مثال: 0550123456" autocomplete="tel" required />
+            <div id="phoneError" class="field-error">⚠️ يرجى إدخال رقم هاتف صحيح من 9 إلى 10 أرقام.</div>
           </div>
 
           <div class="row-2">
             <div class="form-group">
-              <label for="customerCity">الولاية / المدينة</label>
-              <input type="text" id="customerCity" placeholder="مثال: قسنطينة" required />
+              <label for="wilayaSelect">الولاية (58 ولاية)</label>
+              <select id="wilayaSelect" size="5" required>
+                <option value="">-- اختر الولاية --</option>
+              </select>
+              <div id="wilayaError" class="field-error">⚠️ يرجى اختيار الولاية أولاً.</div>
             </div>
 
+            <div class="form-group">
+              <label for="communeSelect">المدينة / البلدية التابعة للولاية</label>
+              <select id="communeSelect" size="5" required>
+                <option value="">-- اختر الولاية أولاً لتظهر مدنها --</option>
+              </select>
+              <div id="communeError" class="field-error">⚠️ يرجى اختيار المدينة/البلدية.</div>
+            </div>
+          </div>
+
+          <div class="row-2">
             <div class="form-group">
               <label for="bandColor">لون السوار</label>
               <select id="bandColor">
@@ -630,11 +586,11 @@
                 <option value="أخضر رياضي">أخضر رياضي</option>
               </select>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="qty">الكمية المطلوبة</label>
-            <input type="number" id="qty" min="1" max="20" value="1" required />
+            <div class="form-group">
+              <label for="qty">الكمية</label>
+              <input type="number" id="qty" min="1" max="20" value="1" required />
+            </div>
           </div>
 
           <div class="summary-box">
@@ -643,11 +599,11 @@
               <span>4,900 د.ج</span>
             </div>
             <div class="summary-line">
-              <span>تكلفة التوصيل:</span>
+              <span>مصاريف التوصيل:</span>
               <span>500 د.ج</span>
             </div>
             <div class="summary-total">
-              <span>المجموع الإجمالي:</span>
+              <span>المجموع المستحق:</span>
               <span id="totalPrice">5,400 د.ج</span>
             </div>
           </div>
@@ -660,57 +616,229 @@
         </form>
       </div>
 
-      <!-- لوحة متابعة الطلبات -->
-      <div id="orders-panel" class="panel">
-        <div class="orders-header">
-          <div>
-            <h2>الطلبات المرسلة</h2>
-            <p class="sub" style="margin-bottom: 0;">تُحفظ تلقائياً في جدول Google Sheets الخاص بك</p>
-          </div>
-          <a
-            href="https://docs.google.com/spreadsheets/d/1O0GFLY_nvTfcQ3iegDiAVTHFYRm_IlVZbBBD2zX2LXg/edit"
-            target="_blank"
-            rel="noopener"
-            class="sheet-link"
-          >
-            📊 فتح جدول Google Sheets
-          </a>
-        </div>
+      <!-- سجل الطلبات -->
+      <div class="panel">
+        <h2>سجل الطلبات المسجلة</h2>
+        <p class="sub">الطلبات المؤكدة في هذا المتصفح (<span id="orderCount">0</span>)</p>
 
         <div id="ordersList" class="orders-list">
           <div class="empty-state">
-            لا توجد طلبات مسجلة في هذه الجلسة بعد.<br />
-            جرّب إرسال طلب تجريبي من النموذج المجاور وشاهده يصل مباشرة إلى جدولك!
+            لا توجد طلبات مسجلة بعد.<br />
+            اضغط على <strong>اطلب الآن</strong> واملأ بياناتك لتجربة الإرسال.
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- زر اطلب الآن العائم المتحرك -->
+  <a href="#order-section" class="btn-primary floating-order-btn go-to-form" data-sound="pop">
+    ⚡ اطلب الآن
+  </a>
+
   <footer>
     <div class="container">
-      PulseBand Pro Store • متصل مباشرة مع قاعدة بيانات Google Sheets
+      PulseBand Pro • متجر إلكتروني
     </div>
   </footer>
 
   <script>
-    // رابط تطبيق الويب من Google Apps Script الخاص بك
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzr1wDim8p31lRdQ-VIEBhKWDxKhsNfBouulonjMiz51KXOv3Kz-d_WOJRR5Gt6qhl1/exec";
+    const UNIT_PRICE = 4900;
+    const DELIVERY_FEE = 500;
 
-    const unitPrice = 4900;
-    const deliveryFee = 500;
-    const orders = JSON.parse(localStorage.getItem("pulseband_orders") || "[]");
+    // بيانات الولايات الجزائرية (58 ولاية) مع مدنها/بلدياتها
+    const ALGERIA_WILAYAS = {
+      "01 - أدرار": ["أدرار", "رقان", "تسابيت", "أولف", "فنوغيل", "تيمي"],
+      "02 - الشلف": ["الشلف", "تنس", "أبو الحسن", "وادي الفضة", "بوقادير", "الكريمية"],
+      "03 - الأغواط": ["الأغواط", "آفلو", "قصر الحيران", "بريدة", "سيدي مخلوف", "حاسي الرمل"],
+      "04 - أم البواقي": ["أم البواقي", "عين البيضاء", "عين مليلة", "مسكيانة", "عين كرشة", "فكرينة"],
+      "05 - باتنة": ["باتنة", "بريكة", "أريس", "مروانة", "عين التوتة", "نقاوس", "تازولت"],
+      "06 - بجاية": ["بجاية", "أقبو", "سيدي عيش", "خراطة", "أميزور", "تازملت", "القصر"],
+      "07 - بسكرة": ["بسكرة", "طولقة", "سيدي عقبة", "أولاد جلال", "سيدي خالد", "زريبة الوادي"],
+      "08 - بشار": ["بشار", "القنادسة", "العبادلة", "تاغيت", "بني ونيف", "لحمر"],
+      "09 - البليدة": ["البليدة", "بوفاريك", "الأربعاء", "مفتاح", "العفرون", "بني مراد", "وادي العلايق"],
+      "10 - البويرة": ["البويرة", "الأخضرية", "سور الغزلان", "مشدالة", "عين بسام", "برج أوخريص"],
+      "11 - تمنراست": ["تمنراست", "أبلسة", "إدلس", "تازروك"],
+      "12 - تبسة": ["تبسة", "الشريعة", "الونزة", "بئر العاتر", "العقلة", "مرسط"],
+      "13 - تلمسان": ["تلمسان", "مغنية", "الغزوات", "سبدو", "رمشي", "ندرومة", "الحناية"],
+      "14 - تيارت": ["تيارت", "فرندة", "السوقر", "مهدية", "قصر الشلالة", "الدحموني"],
+      "15 - تيزي وزو": ["تيزي وزو", "عزازقة", "ذراع الميزان", "الأربعاء ناث إيراثن", "بوغني", "واضية"],
+      "16 - الجزائر": ["الجزائر الوسطى", "باب الوادي", "الحراش", "الدار البيضاء", "بئر مراد رايس", "الشراقة", "رويبة", "زرالدة"],
+      "17 - الجلفة": ["الجلفة", "مسعد", "عين وسارة", "حاسي بحبح", "الشارف", "فيض البطمة"],
+      "18 - جيجل": ["جيجل", "الطاهير", "الميلية", "العوانة", "زيامة منصورية", "الشقفة"],
+      "19 - سطيف": ["سطيف", "العلمة", "عين ولمان", "بوقاعة", "صالح باي", "بني عزيز", "عين أرنات"],
+      "20 - سعيدة": ["سعيدة", "يوب", "سيدي بوبكر", "الحساسنة", "أولاد خالد"],
+      "21 - سكيكدة": ["سكيكدة", "عزابة", "القل", "تمالوس", "الحروش", "رمضان جمال"],
+      "22 - سيدي بلعباس": ["سيدي بلعباس", "تلاغ", "بن باديس", "سفيزف", "مرحوم", "رأس الماء"],
+      "23 - عنابة": ["عنابة", "الحجار", "البوني", "برحال", "شطايبي", "العلمة"],
+      "24 - قالمة": ["قالمة", "وادي الزناتي", "بوشقوف", "هيليوبوليس", "حمام دباغ"],
+      "25 - قسنطينة": ["قسنطينة", "الخروب", "حامة بوزيان", "ديدوش مراد", "عين عبيد", "زيغود يوسف"],
+      "26 - المدية": ["المدية", "البرواقية", "قصر البخاري", "بني سليمان", "تابلاط", "عزيز"],
+      "27 - مستغانم": ["مستغانم", "سيدي علي", "عين تادلس", "ماسرة", "بوقيراط", "حاسي ماماش"],
+      "28 - المسيلة": ["المسيلة", "بوسعادة", "سيدي عيسى", "مقرة", "حمام الضلعة", "أولاد دراج"],
+      "29 - معسكر": ["معسكر", "المحمدية", "سيق", "تيغنيف", "غريس", "وادي الأبطال"],
+      "30 - ورقلة": ["ورقلة", "حاسي مسعود", "الرويسات", "أنقوسة", "سيدي خويلد"],
+      "31 - وهران": ["وهران", "بئر الجير", "السانيا", "أرزيو", "بطيوة", "عين الترك", "قديل"],
+      "32 - البيض": ["البيض", "بريزينة", "الأبيض سيدي الشيخ", "بوقطب", "رقاصة"],
+      "33 - إليزي": ["إليزي", "إن أمناس", "جانت", "برج عمر إدريس"],
+      "34 - برج بوعريريج": ["برج بوعريريج", "رأس الوادي", "المنصورة", "مجانة", "برج الغدير", "عين تاغروت"],
+      "35 - بومرداس": ["بومرداس", "الثنية", "برج منايل", "دلس", "خميس الخشنة", "بودواو"],
+      "36 - الطارف": ["الطارف", "القالة", "البسباس", "الذرعان", "بن مهيدي"],
+      "37 - تندوف": ["تندوف", "أم العسل"],
+      "38 - تيسمسيلت": ["تيسمسيلت", "ثنية الأحد", "برج بونعامة", "خميستي", "لرجم"],
+      "39 - الوادي": ["الوادي", "رباح", "الدبيلة", "البياضة", "جامعة", "المقرن"],
+      "40 - خنشلة": ["خنشلة", "قايس", "الحامة", "ششار", "أولاد رشاش"],
+      "41 - سوق أهراس": ["سوق أهراس", "سدراتة", "مداوروش", "تاورة", "المراهنة"],
+      "42 - تيبازة": ["تيبازة", "القليعة", "شرشال", "حجوط", "فوكة", "بواسماعيل"],
+      "43 - ميلة": ["ميلة", "شلغوم العيد", "تاجنانت", "فرجيوة", "وادي النجاء", "ترعي باينان"],
+      "44 - عين الدفلى": ["عين الدفلى", "خميس مليانة", "العطاف", "مليانة", "جندل", "العبادية"],
+      "45 - النعامة": ["النعامة", "المشرية", "عين الصفراء", "تيوت", "عسلة"],
+      "46 - عين تموشنت": ["عين تموشنت", "بني صاف", "حمام بوحجر", "العامرية", "المالح"],
+      "47 - غرداية": ["غرداية", "متليلي", "العطف", "بريان", "المنصورة", "القرارة"],
+      "48 - غيليزان": ["غيليزان", "وادي رهيو", "مازونة", "الحمادنة", "عمي موسى", "جديوية"],
+      "49 - تيميمون": ["تيميمون", "أوقروت", "شروين", "تينركوك"],
+      "50 - برج باجي مختار": ["برج باجي مختار", "تيمياوين"],
+      "51 - أولاد جلال": ["أولاد جلال", "سيدي خالد", "الدوسن", "رأس الميعاد"],
+      "52 - بني عباس": ["بني عباس", "إقلي", "كرزاز", "تبلبالة"],
+      "53 - عين صالح": ["عين صالح", "فقارة الزوى", "إن غار"],
+      "54 - عين قزام": ["عين قزام", "تينزواتين"],
+      "55 - تقرت": ["تقرت", "تماسين", "الطيبات", "المقارين", "الحجيرة"],
+      "56 - جانت": ["جانت", "برج الحواس"],
+      "57 - المغير": ["المغير", "جامعة", "سطيل", "أم الطيور"],
+      "58 - المنيعة": ["المنيعة", "حاسي القارة", "المنصورة"]
+    };
 
-    const qtyInput = document.getElementById("qty");
-    const totalPriceEl = document.getElementById("totalPrice");
-    const orderForm = document.getElementById("orderForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const successMsg = document.getElementById("successMsg");
-    const ordersList = document.getElementById("ordersList");
-    const orderCount = document.getElementById("orderCount");
-    const bandColorSelect = document.getElementById("bandColor");
+    // محرك صوتي خفيف بالمتصفح (Web Audio API)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
 
-    // تحديث ساعة السوار الحية
+    function playSound(type = "click") {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      const now = ctx.currentTime;
+
+      if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } else if (type === "pop") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else if (type === "error") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(175, now + 0.18);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } else if (type === "success") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        osc.frequency.setValueAtTime(783.99, now + 0.18);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      }
+    }
+
+    // صوت خفيف أثناء التمرير (Scroll) بتباعد مريح
+    let lastScrollSound = 0;
+    window.addEventListener("scroll", () => {
+      const now = Date.now();
+      if (now - lastScrollSound > 260) {
+        lastScrollSound = now;
+        playSound("click");
+      }
+    }, { passive: true });
+
+    // صوت عند الضغط على أزرار "اطلب الآن" والانتقال للنموذج
+    document.querySelectorAll(".go-to-form").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        playSound("pop");
+        const target = document.getElementById("order-section");
+        target.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          document.getElementById("customerName").focus();
+        }, 550);
+      });
+    });
+
+    // تعبئة الولايات الـ 58
+    const wilayaSelect = document.getElementById("wilayaSelect");
+    const communeSelect = document.getElementById("communeSelect");
+
+    Object.keys(ALGERIA_WILAYAS).forEach((wilaya) => {
+      const opt = document.createElement("option");
+      opt.value = wilaya;
+      opt.textContent = wilaya;
+      wilayaSelect.appendChild(opt);
+    });
+
+    wilayaSelect.addEventListener("change", () => {
+      playSound("click");
+      const selectedWilaya = wilayaSelect.value;
+      communeSelect.innerHTML = "";
+
+      if (!selectedWilaya) {
+        const def = document.createElement("option");
+        def.value = "";
+        def.textContent = "-- اختر الولاية أولاً لتظهر مدنها --";
+        communeSelect.appendChild(def);
+        return;
+      }
+
+      const communes = ALGERIA_WILAYAS[selectedWilaya] || [];
+      communes.forEach((cityName) => {
+        const opt = document.createElement("option");
+        opt.value = cityName;
+        opt.textContent = cityName;
+        communeSelect.appendChild(opt);
+      });
+
+      if (communes.length > 0) {
+        communeSelect.value = communes[0];
+        document.getElementById("wilayaError").style.display = "none";
+        document.getElementById("communeError").style.display = "none";
+      }
+    });
+
+    communeSelect.addEventListener("change", () => {
+      playSound("click");
+      if (communeSelect.value) {
+        document.getElementById("communeError").style.display = "none";
+      }
+    });
+
+    // ساعة السوار وتغيير اللون
     function updateClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
@@ -720,23 +848,23 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // تفاعل تغيير لون السوار
+    const bandColorSelect = document.getElementById("bandColor");
     document.querySelectorAll(".swatch").forEach((btn) => {
       btn.addEventListener("click", () => {
+        playSound("click");
         document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
         btn.classList.add("active");
         const hex = btn.dataset.hex;
-        const colorName = btn.dataset.color;
         document.getElementById("strapTop").style.background = hex;
         document.getElementById("strapBottom").style.background = hex;
-        bandColorSelect.value = colorName;
+        bandColorSelect.value = btn.dataset.color;
       });
     });
 
     bandColorSelect.addEventListener("change", () => {
-      const selected = bandColorSelect.value;
+      playSound("click");
       document.querySelectorAll(".swatch").forEach((btn) => {
-        const match = btn.dataset.color === selected;
+        const match = btn.dataset.color === bandColorSelect.value;
         btn.classList.toggle("active", match);
         if (match) {
           document.getElementById("strapTop").style.background = btn.dataset.hex;
@@ -745,16 +873,68 @@
       });
     });
 
-    // حساب المجموع
+    // التحقق من الاسم (حروف عربية أو إنجليزية ومسافات فقط، بدون أرقام)
+    const nameInput = document.getElementById("customerName");
+    const nameError = document.getElementById("nameError");
+    const validNameRegex = /^[\u0600-\u06FFa-zA-Z\s]{2,50}$/;
+
+    function validateName() {
+      const val = nameInput.value.trim();
+      const hasDigit = /\d/.test(val);
+      const isValid = val.length >= 2 && !hasDigit && validNameRegex.test(val);
+      nameError.style.display = isValid ? "none" : "block";
+      return isValid;
+    }
+
+    nameInput.addEventListener("input", () => {
+      if (/\d/.test(nameInput.value)) {
+        nameError.style.display = "block";
+      } else if (validateName()) {
+        nameError.style.display = "none";
+      }
+    });
+
+    // التحقق من الهاتف: أرقام فقط وبحد أقصى 10 أرقام
+    const phoneInput = document.getElementById("customerPhone");
+    const phoneError = document.getElementById("phoneError");
+
+    phoneInput.addEventListener("input", () => {
+      const digitsOnly = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+      if (phoneInput.value !== digitsOnly) {
+        phoneInput.value = digitsOnly;
+      }
+      if (digitsOnly.length >= 9 && digitsOnly.length <= 10) {
+        phoneError.style.display = "none";
+      }
+    });
+
+    function validatePhone() {
+      const digits = phoneInput.value.replace(/\D/g, "");
+      const ok = digits.length >= 9 && digits.length <= 10;
+      phoneError.style.display = ok ? "none" : "block";
+      return ok;
+    }
+
+    // حساب السعر
+    const qtyInput = document.getElementById("qty");
+    const totalPriceEl = document.getElementById("totalPrice");
+
     function updateTotal() {
       const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
-      const total = qty * unitPrice + deliveryFee;
+      const total = qty * UNIT_PRICE + DELIVERY_FEE;
       totalPriceEl.textContent = `${total.toLocaleString("en-US")} د.ج`;
     }
-    qtyInput.addEventListener("input", updateTotal);
+    qtyInput.addEventListener("input", () => {
+      playSound("click");
+      updateTotal();
+    });
     updateTotal();
 
-    // عرض الطلبات في الواجهة
+    // عرض الطلبات المحلية
+    const orders = JSON.parse(localStorage.getItem("pulseband_orders_v2") || "[]");
+    const ordersList = document.getElementById("ordersList");
+    const orderCount = document.getElementById("orderCount");
+
     function renderOrders() {
       orderCount.textContent = orders.length;
       if (orders.length === 0) return;
@@ -763,31 +943,53 @@
         <div class="order-item">
           <div class="order-info">
             <strong>${o.name} — ${o.phone}</strong>
-            <span>المدينة: ${o.city} • الكمية: ${o.qty} • ${o.time}</span>
+            <span>${o.city} • الكمية: ${o.qty} • ${o.time}</span>
           </div>
           <div class="order-badge">
             <span class="amount">${o.total.toLocaleString("en-US")} د.ج</span>
-            <span class="synced">✓ أُرسل للجدول</span>
+            <span class="status">✓ مؤكد</span>
           </div>
         </div>
       `).join("");
     }
     renderOrders();
 
-    // إرسال الطلب إلى Google Sheets
+    // إرسال النموذج
+    const orderForm = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successMsg = document.getElementById("successMsg");
+    const wilayaError = document.getElementById("wilayaError");
+    const communeError = document.getElementById("communeError");
+
     orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const rawCity = document.getElementById("customerCity").value.trim();
+      const okName = validateName();
+      const okPhone = validatePhone();
+      const wilaya = wilayaSelect.value;
+      const commune = communeSelect.value;
+
+      wilayaError.style.display = wilaya ? "none" : "block";
+      communeError.style.display = commune ? "none" : "block";
+
+      if (!okName || !okPhone || !wilaya || !commune) {
+        playSound("error");
+        if (!okName) nameInput.focus();
+        else if (!okPhone) phoneInput.focus();
+        else if (!wilaya) wilayaSelect.focus();
+        else communeSelect.focus();
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.replace(/\D/g, "");
       const color = bandColorSelect.value;
-      const city = `${rawCity} (${color})`;
+      const city = `${wilaya} - ${commune} (${color})`;
       const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
-      const total = qty * unitPrice + deliveryFee;
+      const total = qty * UNIT_PRICE + DELIVERY_FEE;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ جاري إرسال الطلب إلى قاعدة البيانات...";
+      submitBtn.textContent = "⏳ جاري تأكيد طلبك...";
       successMsg.style.display = "none";
 
       try {
@@ -798,26 +1000,27 @@
           body: JSON.stringify({ name, phone, city, qty, total })
         });
 
-        const orderRecord = {
+        orders.unshift({
           name,
           phone,
           city,
           qty,
           total,
           time: new Date().toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" })
-        };
-
-        orders.unshift(orderRecord);
-        localStorage.setItem("pulseband_orders", JSON.stringify(orders));
+        });
+        localStorage.setItem("pulseband_orders_v2", JSON.stringify(orders));
         renderOrders();
 
-        successMsg.innerHTML = `✅ تم استلام طلبك بنجاح يا <strong>${name}</strong>! أُرسلت التفاصيل مباشرة إلى جدول الطلبات.`;
+        playSound("success");
+        successMsg.innerHTML = `✅ تم تسجيل طلبك بنجاح يا <strong>${name}</strong>! سنتصل بك على الرقم <strong>${phone}</strong> لتأكيد التوصيل إلى <strong>${commune}</strong>.`;
         successMsg.style.display = "block";
 
         orderForm.reset();
+        communeSelect.innerHTML = '<option value="">-- اختر الولاية أولاً لتظهر مدنها --</option>';
         qtyInput.value = 1;
         updateTotal();
       } catch (err) {
+        playSound("error");
         alert("تعذر إرسال الطلب حالياً، يرجى التحقق من الاتصال والمحاولة مرة أخرى.");
       } finally {
         submitBtn.disabled = false;
